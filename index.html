@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Senior iOS Developer specializing in Swift, UIKit, and SwiftUI. 3+ years shipping production-grade apps with 500K+ downloads.">
+    <title>Rajesh Gunasekar — Senior iOS Developer</title>
+    <link rel="icon" href="assets/img/flaticon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script>if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');</script>
+</head>
+<body>
+
+<!-- LOADER — terminal → iPhone launch -->
+<div id="loader">
+    <!-- Phase 1: terminal -->
+    <div class="loader-window" id="loader-terminal">
+        <div class="loader-titlebar">
+            <span class="lt-dot lt-dot-r"></span>
+            <span class="lt-dot lt-dot-y"></span>
+            <span class="lt-dot lt-dot-g"></span>
+            <span class="lt-title">Terminal — zsh</span>
+        </div>
+        <div class="loader-body" id="loader-body"></div>
+    </div>
+
+    <!-- Phase 2: iPhone home screen -->
+    <div id="loader-phone">
+        <div class="lp-iphone">
+            <div class="lp-island"></div>
+            <div class="lp-screen">
+                <div class="lp-statusbar"><span>9:41</span><span>●●●</span></div>
+                <div class="lp-home">
+                    <button class="lp-icon" id="launch-icon" aria-label="Launch portfolio">
+                        <span class="lp-icon-text">RG.</span>
+                    </button>
+                    <div class="lp-app-name">Portfolio</div>
+                </div>
+                <div class="lp-hint">tap to launch</div>
+                <div class="lp-bar"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Launch flash overlay -->
+<div id="launch-flash"></div>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- ============================
+     NAVIGATION
+     ============================ -->
+<nav id="nav">
+    <div class="container nav-inner">
+        <a href="#hero" class="nav-logo">RG.</a>
+
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+
+        <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">
+            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button class="nav-burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<div class="nav-drawer" id="drawer" aria-hidden="true">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+</div>
+
+<main>
+
+<!-- ============================
+     HERO
+     ============================ -->
+<section id="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- iOS decorative background elements -->
+    <div class="hero-deco" aria-hidden="true">
+        <!-- Ghost iPhones -->
+        <div class="hd-phone hd-p1"><div class="hd-island"></div><div class="hd-bar"></div></div>
+        <div class="hd-phone hd-p2"><div class="hd-island"></div><div class="hd-bar"></div></div>
+        <!-- Floating app icons with iOS-style symbols -->
+        <div class="hd-icon hd-ic1">
+            <!-- Curly braces / Swift code -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round"><path d="M8 3H7a2 2 0 00-2 2v5a2 2 0 01-2 2 2 2 0 012 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 002-2v-5c0-1.1.9-2 2-2a2 2 0 01-2-2V5a2 2 0 00-2-2h-1"/></svg>
+        </div>
+        <div class="hd-icon hd-ic2">
+            <!-- Code brackets </> -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="hd-icon hd-ic3">
+            <!-- Checkmark (TestFlight / shipped) -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="hd-icon hd-ic4">
+            <!-- Terminal prompt -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        </div>
+        <div class="hd-icon hd-ic5">
+            <!-- Star (App Store rating) -->
+            <svg viewBox="0 0 24 24" fill="rgba(255,255,255,.85)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <!-- Floating mini Swift code editor -->
+        <div class="hd-codewin">
+            <div class="hd-codewin-bar">
+                <span class="hd-cwd hd-cwd-r"></span>
+                <span class="hd-cwd hd-cwd-y"></span>
+                <span class="hd-cwd hd-cwd-g"></span>
+                <span class="hd-codewin-name">Portfolio.swift</span>
+            </div>
+            <div class="hd-codewin-body">
+                <div class="hd-cl"><span class="sw-kw">struct</span> <span class="sw-type">Rajesh</span>: <span class="sw-type">iOSDeveloper</span> {</div>
+                <div class="hd-cl">  <span class="sw-kw">let</span> coffee    <span class="sw-op">=</span> .unlimited<span class="sw-cm">  // see: productivity</span></div>
+                <div class="hd-cl">  <span class="sw-kw">let</span> bugs      <span class="sw-op">=</span> [Bug]()<span class="sw-cm">     // empty. trust me</span></div>
+                <div class="hd-cl">  <span class="sw-kw">var</span> xcode     <span class="sw-op">=</span> .crashed<span class="sw-cm">    // brb restarting</span></div>
+                <div class="hd-cl">  <span class="sw-kw">var</span> shipped   <span class="sw-op">=</span> <span class="sw-str">"500K+ downloads"</span></div>
+                <div class="hd-cl">  <span class="sw-kw">var</span> crashFree <span class="sw-op">=</span> <span class="sw-num">99.85</span><span class="sw-cm">       // i peaked 😌</span></div>
+                <div class="hd-cl">  <span class="sw-kw">let</span> darkMode  <span class="sw-op">=</span> .always<span class="sw-cm">     // non-negotiable</span></div>
+                <div class="hd-cl">}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="hero-inner">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                Available for opportunities
+            </div>
+
+            <h1 class="hero-name">
+                <span class="grad-text" id="typed-first"></span><br>
+                <span id="typed-last"></span>
+            </h1>
+
+            <p class="hero-subtitle" id="hero-typed"></p>
+
+            <p class="hero-desc">
+                Building polished, high-performance native iOS apps with Swift, UIKit, and SwiftUI.
+                3+ years shipping production apps with 500K+ combined downloads.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    View Projects
+                </a>
+                <a href="assets/pdf/Resume.pdf" download class="btn btn-ghost">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download Resume
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <span class="stat-val" data-count="3" data-suffix="+">3+</span>
+                    <span class="stat-lbl">Years Experience</span>
+                </div>
+                <div>
+                    <span class="stat-val" data-count="500" data-suffix="K+">500K+</span>
+                    <span class="stat-lbl">App Downloads</span>
+                </div>
+                <div>
+                    <span class="stat-val" data-count="4" data-suffix="">4</span>
+                    <span class="stat-lbl">Production Apps</span>
+                </div>
+                <div>
+                    <span class="stat-val" data-count="99.85" data-suffix="%" data-dec="2">99.85%</span>
+                    <span class="stat-lbl">Crash-Free Rate</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+    </div>
+</section>
+
+<!-- ============================
+     ABOUT
+     ============================ -->
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+
+            <div class="about-img-wrap fade-up">
+                <div class="about-img-frame">
+                    <img src="assets/img/about1.png" alt="Rajesh Gunasekar">
+                </div>
+                <div class="float-badge float-badge-1">
+                    <div class="fb-icon">🚀</div>
+                    <div>
+                        <span class="fb-val">88%</span>
+                        <span class="fb-lbl">Crash Reduction</span>
+                    </div>
+                </div>
+                <div class="float-badge float-badge-2">
+                    <div class="fb-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.54 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.401-2.376Zm2.958-3.286c.843-1.015 1.403-2.43 1.248-3.844-1.209.05-2.67.806-3.54 1.82-.78.896-1.457 2.35-1.273 3.74 1.35.105 2.725-.688 3.564-1.715Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="fb-val">iOS</span>
+                        <span class="fb-lbl">Engineer</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-text fade-up">
+                <div class="section-header" style="text-align:left;margin-bottom:24px;">
+                    <span class="label">About Me</span>
+                    <h2 class="section-title">Crafting iOS<br><span class="highlight">Experiences</span></h2>
+                </div>
+
+                <p class="about-bio">
+                    I'm a <strong>Senior iOS Engineer at Bounteous x Accolite</strong>, building native applications that users love. My work spans architectural decisions, performance optimization, pixel-perfect UI, and rock-solid stability.
+                </p>
+                <p class="about-bio">
+                    I specialize in <strong>UIKit, SwiftUI, and Combine</strong> with deep experience in MVVM-C architecture and crash elimination. Graduated from <strong>MIT Anna University</strong> with a 9.03 CGPA.
+                </p>
+
+                <div class="about-cards">
+                    <div class="about-card">
+                        <span class="ac-icon">⚡</span>
+                        <div>
+                            <div class="ac-title">Performance First</div>
+                            <div class="ac-text">Instruments profiling & crash elimination</div>
+                        </div>
+                    </div>
+                    <div class="about-card">
+                        <span class="ac-icon">🏗️</span>
+                        <div>
+                            <div class="ac-title">Clean Architecture</div>
+                            <div class="ac-text">MVVM-C, modular & testable patterns</div>
+                        </div>
+                    </div>
+                    <div class="about-card">
+                        <span class="ac-icon">♿</span>
+                        <div>
+                            <div class="ac-title">Accessibility</div>
+                            <div class="ac-text">VoiceOver & inclusive iOS design</div>
+                        </div>
+                    </div>
+                    <div class="about-card">
+                        <span class="ac-icon">📦</span>
+                        <div>
+                            <div class="ac-title">Modern Tooling</div>
+                            <div class="ac-text">SPM, TestFlight, CI/CD pipelines</div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#contact" class="btn btn-primary">
+                    Let's Connect
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================
+     SKILLS
+     ============================ -->
+<section id="skills">
+    <div class="container">
+        <div class="section-header fade-up">
+            <span class="label">Expertise</span>
+            <h2 class="section-title">Technical <span class="highlight">Skills</span></h2>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-box fade-up">
+                <div class="skill-box-head">
+                    <div class="skill-box-icon">📱</div>
+                    <div class="skill-box-title">iOS & Mobile Development</div>
+                </div>
+                <div class="badges">
+                    <span class="badge primary"><span class="badge-dot"></span>Swift</span>
+                    <span class="badge primary"><span class="badge-dot"></span>UIKit</span>
+                    <span class="badge primary"><span class="badge-dot"></span>SwiftUI</span>
+                    <span class="badge"><span class="badge-dot"></span>React Native</span>
+                    <span class="badge"><span class="badge-dot"></span>tvOS</span>
+                    <span class="badge"><span class="badge-dot"></span>Xcode</span>
+                </div>
+            </div>
+
+            <div class="skill-box fade-up">
+                <div class="skill-box-head">
+                    <div class="skill-box-icon">🔧</div>
+                    <div class="skill-box-title">Frameworks & APIs</div>
+                </div>
+                <div class="badges">
+                    <span class="badge primary"><span class="badge-dot"></span>Combine</span>
+                    <span class="badge primary"><span class="badge-dot"></span>Core Data</span>
+                    <span class="badge primary"><span class="badge-dot"></span>async/await</span>
+                    <span class="badge"><span class="badge-dot"></span>GCD</span>
+                    <span class="badge"><span class="badge-dot"></span>REST APIs</span>
+                    <span class="badge"><span class="badge-dot"></span>URLSession</span>
+                </div>
+            </div>
+
+            <div class="skill-box fade-up">
+                <div class="skill-box-head">
+                    <div class="skill-box-icon">🏛️</div>
+                    <div class="skill-box-title">Architecture & Practices</div>
+                </div>
+                <div class="badges">
+                    <span class="badge primary"><span class="badge-dot"></span>MVVM-C</span>
+                    <span class="badge primary"><span class="badge-dot"></span>Clean Architecture</span>
+                    <span class="badge"><span class="badge-dot"></span>MVVM</span>
+                    <span class="badge"><span class="badge-dot"></span>Unit Testing</span>
+                    <span class="badge"><span class="badge-dot"></span>Code Review</span>
+                </div>
+            </div>
+
+            <div class="skill-box fade-up">
+                <div class="skill-box-head">
+                    <div class="skill-box-icon">🛠️</div>
+                    <div class="skill-box-title">Tools & Platforms</div>
+                </div>
+                <div class="badges">
+                    <span class="badge primary"><span class="badge-dot"></span>App Store Connect</span>
+                    <span class="badge primary"><span class="badge-dot"></span>TestFlight</span>
+                    <span class="badge primary"><span class="badge-dot"></span>Git / GitHub</span>
+                    <span class="badge"><span class="badge-dot"></span>Crashlytics</span>
+                    <span class="badge"><span class="badge-dot"></span>Postman</span>
+                    <span class="badge"><span class="badge-dot"></span>Proxyman</span>
+                    <span class="badge"><span class="badge-dot"></span>SPM</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================
+     PROJECTS
+     ============================ -->
+<section id="projects">
+    <div class="container">
+        <div class="section-header fade-up">
+            <span class="label">Work</span>
+            <h2 class="section-title">Featured <span class="highlight">Projects</span></h2>
+        </div>
+
+        <div class="projects-grid">
+
+            <!-- TODO APP -->
+            <div class="proj-card fade-up">
+                <div class="proj-preview" style="background:linear-gradient(135deg,#07071A,#0D0D2B);">
+                    <div class="iphone">
+                        <div class="island"></div>
+                        <div class="iphone-screen scr-todo">
+                            <div class="sbar"><span>9:41</span><span>●●●</span></div>
+                            <div class="todo-title">My Tasks</div>
+                            <div class="todo-sub">Friday, 27 June</div>
+                            <div class="todo-section">In Progress</div>
+                            <div class="todo-row"><div class="todo-check done"></div><span class="todo-lbl done">Buy groceries</span></div>
+                            <div class="todo-row"><div class="todo-check done"></div><span class="todo-lbl done">Morning run</span></div>
+                            <div class="todo-row"><div class="todo-check"></div><span class="todo-lbl">Design review</span></div>
+                            <div class="todo-section">Upcoming</div>
+                            <div class="todo-row"><div class="todo-check"></div><span class="todo-lbl">Code review PR #42</span></div>
+                            <div class="todo-row"><div class="todo-check"></div><span class="todo-lbl">Team standup call</span></div>
+                            <div class="todo-row"><div class="todo-check"></div><span class="todo-lbl">Update documentation</span></div>
+                            <div class="todo-fab">+</div>
+                            <div class="homebar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="proj-info">
+                    <div class="proj-info-row">
+                        <h3 class="proj-name">Todo App</h3>
+                        <span class="proj-platform">🍎 iOS</span>
+                    </div>
+                    <p class="proj-desc">A clean, minimal task manager built with SwiftUI and Core Data. Features smart categorization, reminders, priority levels, and satisfying completion animations.</p>
+                    <div class="proj-stack">
+                        <span class="proj-tech">SwiftUI</span>
+                        <span class="proj-tech">Core Data</span>
+                        <span class="proj-tech">UserNotifications</span>
+                        <span class="proj-tech">MVVM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TREKKING APP -->
+            <div class="proj-card fade-up">
+                <div class="proj-preview" style="background:linear-gradient(135deg,#060E08,#081208);">
+                    <div class="iphone">
+                        <div class="island"></div>
+                        <div class="iphone-screen scr-trek">
+                            <div class="sbar"><span>9:41</span><span>●●●</span></div>
+                            <div class="trek-hd">Explore Trails</div>
+                            <div class="trek-map"><div class="trek-pin"></div></div>
+                            <div class="trek-stats">
+                                <div class="trek-stat"><div class="ts-val">12.4</div><div class="ts-lbl">KM</div></div>
+                                <div class="trek-stat"><div class="ts-val">840m</div><div class="ts-lbl">ELEV</div></div>
+                                <div class="trek-stat"><div class="ts-val">⭐4.8</div><div class="ts-lbl">RATING</div></div>
+                            </div>
+                            <div style="padding:5px 10px 2px;font-size:7px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.5px;">Nearby</div>
+                            <div class="trek-li">
+                                <div class="tli-icon">🏔️</div>
+                                <div><div class="tli-name">Kodaikanal Trek</div><div class="tli-sub">Hard · 8h</div></div>
+                                <span class="tli-km">8.2km</span>
+                            </div>
+                            <div class="trek-li">
+                                <div class="tli-icon">🌲</div>
+                                <div><div class="tli-name">Ooty Forest Trail</div><div class="tli-sub">Easy · 3h</div></div>
+                                <span class="tli-km">5.1km</span>
+                            </div>
+                            <div class="trek-li">
+                                <div class="tli-icon">⛰️</div>
+                                <div><div class="tli-name">Munnar Hills</div><div class="tli-sub">Medium · 5h</div></div>
+                                <span class="tli-km">11km</span>
+                            </div>
+                            <div class="homebar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="proj-info">
+                    <div class="proj-info-row">
+                        <h3 class="proj-name">Trekking App</h3>
+                        <span class="proj-platform">🍎 iOS</span>
+                    </div>
+                    <p class="proj-desc">Trail discovery and tracking app for outdoor enthusiasts. Features real-time GPS tracking, elevation profiles, offline maps, and difficulty ratings.</p>
+                    <div class="proj-stack">
+                        <span class="proj-tech">UIKit</span>
+                        <span class="proj-tech">MapKit</span>
+                        <span class="proj-tech">CoreLocation</span>
+                        <span class="proj-tech">Core Data</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CRYPTO APP -->
+            <div class="proj-card fade-up">
+                <div class="proj-preview" style="background:linear-gradient(135deg,#0D0900,#180D00);">
+                    <div class="iphone">
+                        <div class="island"></div>
+                        <div class="iphone-screen scr-crypto">
+                            <div class="sbar"><span>9:41</span><span>●●●</span></div>
+                            <div class="crypto-top">
+                                <div><div class="pf-sub">Portfolio Value</div><div class="pf-val">$24,819</div></div>
+                                <div class="pf-delta">+4.28%</div>
+                            </div>
+                            <div class="chart-area">
+                                <svg viewBox="0 0 120 50" preserveAspectRatio="none">
+                                    <defs>
+                                        <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#FF9F0A" stop-opacity=".28"/>
+                                            <stop offset="100%" stop-color="#FF9F0A" stop-opacity="0"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M0,40 L10,35 L20,38 L30,26 L40,29 L50,18 L60,22 L70,12 L80,15 L90,7 L100,10 L110,4 L120,7 L120,50 L0,50 Z" fill="url(#cg)"/>
+                                    <path d="M0,40 L10,35 L20,38 L30,26 L40,29 L50,18 L60,22 L70,12 L80,15 L90,7 L100,10 L110,4 L120,7" fill="none" stroke="#FF9F0A" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <div class="coin-row">
+                                <div class="coin-icon" style="background:rgba(247,147,26,.12);color:#F7931A;">₿</div>
+                                <div><div class="coin-name">Bitcoin</div><div class="coin-tick">BTC</div></div>
+                                <div class="coin-price"><div class="coin-usd">$67,420</div><div class="coin-pct up">+2.4%</div></div>
+                            </div>
+                            <div class="coin-row">
+                                <div class="coin-icon" style="background:rgba(98,126,234,.12);color:#627EEA;">Ξ</div>
+                                <div><div class="coin-name">Ethereum</div><div class="coin-tick">ETH</div></div>
+                                <div class="coin-price"><div class="coin-usd">$3,580</div><div class="coin-pct up">+5.1%</div></div>
+                            </div>
+                            <div class="coin-row">
+                                <div class="coin-icon" style="background:rgba(153,69,255,.12);color:#9945FF;">◎</div>
+                                <div><div class="coin-name">Solana</div><div class="coin-tick">SOL</div></div>
+                                <div class="coin-price"><div class="coin-usd">$178</div><div class="coin-pct dn">-1.2%</div></div>
+                            </div>
+                            <div class="coin-row">
+                                <div class="coin-icon" style="background:rgba(38,161,123,.12);color:#26A17B;">₮</div>
+                                <div><div class="coin-name">Tether</div><div class="coin-tick">USDT</div></div>
+                                <div class="coin-price"><div class="coin-usd">$1.00</div><div class="coin-pct up">+0.01%</div></div>
+                            </div>
+                            <div class="homebar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="proj-info">
+                    <div class="proj-info-row">
+                        <h3 class="proj-name">Crypto App</h3>
+                        <span class="proj-platform">🍎 iOS</span>
+                    </div>
+                    <p class="proj-desc">Real-time cryptocurrency portfolio tracker with live price charts, market data, and price alerts. Powered by Combine-driven data pipelines and a fluid native iOS interface.</p>
+                    <div class="proj-stack">
+                        <span class="proj-tech">Swift</span>
+                        <span class="proj-tech">Combine</span>
+                        <span class="proj-tech">REST APIs</span>
+                        <span class="proj-tech">Charts</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NETFLIX CLONE -->
+            <div class="proj-card fade-up">
+                <div class="proj-preview" style="background:#0A0000;">
+                    <div class="iphone">
+                        <div class="island"></div>
+                        <div class="iphone-screen scr-netflix">
+                            <div class="sbar" style="color:#fff;"><span>9:41</span><span>●●●</span></div>
+                            <div class="nf-nav">
+                                <div class="nf-logo">NETFLIX</div>
+                                <span class="nf-icon">🔍</span>
+                            </div>
+                            <div class="nf-tabs">
+                                <div class="nf-tab active">For You</div>
+                                <div class="nf-tab">Movies</div>
+                                <div class="nf-tab">Series</div>
+                                <div class="nf-tab">Kids</div>
+                            </div>
+                            <div class="nf-hero"><div class="nf-hero-title">Stranger Things</div></div>
+                            <div class="nf-section">Continue Watching</div>
+                            <div class="nf-row">
+                                <div class="nf-thumb" style="background:linear-gradient(135deg,#200808,#3A1010);"></div>
+                                <div class="nf-thumb" style="background:linear-gradient(135deg,#08082A,#10103A);"></div>
+                                <div class="nf-thumb" style="background:linear-gradient(135deg,#0A1A08,#122508);"></div>
+                                <div class="nf-thumb" style="background:linear-gradient(135deg,#1A1008,#2A1A08);"></div>
+                            </div>
+                            <div class="nf-section">Trending Now</div>
+                            <div class="nf-row">
+                                <div class="nf-thumb" style="background:linear-gradient(135deg,#280A0A,#400E0E);"></div>
+                                <div class="nf-thumb" style="background:linear-gradient(135deg,#0A0A28,#10103A);"></div>
+                                <div class="nf-thumb" style="background:linear-gradient(135deg,#081828,#0A2035);"></div>
+                            </div>
+                            <div class="homebar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="proj-info">
+                    <div class="proj-info-row">
+                        <h3 class="proj-name">Netflix Clone</h3>
+                        <span class="proj-platform">🍎 iOS</span>
+                    </div>
+                    <p class="proj-desc">Full-featured streaming app clone with TMDB API integration. Features horizontal carousels, video playback via AVKit, search, and a native iOS navigation experience.</p>
+                    <div class="proj-stack">
+                        <span class="proj-tech">UIKit</span>
+                        <span class="proj-tech">TMDB API</span>
+                        <span class="proj-tech">AVKit</span>
+                        <span class="proj-tech">MVVM</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================
+     EXPERIENCE
+     ============================ -->
+<section id="experience">
+    <div class="container">
+        <div class="section-header fade-up">
+            <span class="label">Career</span>
+            <h2 class="section-title">Work <span class="highlight">Experience</span></h2>
+        </div>
+
+        <div class="exp-wrap">
+
+            <div class="company-card fade-up">
+                <div class="company-logo">Bx</div>
+                <div>
+                    <div class="company-name">Bounteous x Accolite</div>
+                    <div class="company-period">Jun 2023 – Present</div>
+                </div>
+                <div class="company-loc">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Chennai, India
+                </div>
+            </div>
+
+            <div class="timeline">
+
+                <div class="tl-item fade-up">
+                    <div class="tl-dot"></div>
+                    <div class="tl-role">Senior Software Engineer</div>
+                    <div class="tl-period">Jul 2024 – Present <span class="tl-current">Current</span></div>
+                    <div class="tl-points">
+                        <div class="tl-point"><div class="tl-bullet"></div><div><strong>Rebuilt the Product Detail Page</strong> using UICollectionView compositional layouts, delivering a fully redesigned ordering experience ahead of schedule.</div></div>
+                        <div class="tl-point"><div class="tl-bullet"></div><div><strong>Architected a multi-scenario Basket Transfer feature</strong> covering 4 edge cases including cross-chain conflicts and partial item availability, coordinating state across checkout, cart, and store coordinator flows.</div></div>
+                        <div class="tl-point"><div class="tl-bullet"></div><div><strong>Reduced monthly crash volume by 88%</strong> and achieved a <strong>99.85% crash-free session rate</strong> via Crashlytics triage and Xcode Instruments profiling.</div></div>
+                        <div class="tl-point"><div class="tl-bullet"></div><div><strong>Led full CocoaPods → SPM migration</strong> across 12 dependencies, resolving conflicts and updating CI/CD for automated dSYM uploads.</div></div>
+                        <div class="tl-point"><div class="tl-bullet"></div><div><strong>Executed loyalty platform migration</strong> from Punchh to PAR, proactively surfacing critical edge cases and delivering a low-defect production release.</div></div>
+                    </div>
+                </div>
+
+                <div class="tl-item alt fade-up">
+                    <div class="tl-dot"></div>
+                    <div class="tl-role">Software Analyst</div>
+                    <div class="tl-period">Jun 2023 – Jun 2024</div>
+                    <div class="tl-points">
+                        <div class="tl-point"><div class="tl-bullet"></div><div><strong>Migrated a legacy iOS app from iOS 8 to iOS 14</strong>, resolving deprecated APIs and enabling a successful App Store re-release within 2 months.</div></div>
+                        <div class="tl-point"><div class="tl-bullet"></div><div><strong>Resolved memory leaks in a tvOS application</strong> by fixing retain cycles and lifecycle bugs, improving performance during prolonged usage.</div></div>
+                        <div class="tl-point"><div class="tl-bullet"></div><div><strong>Cross-trained in React Native within active sprint cycles</strong>, independently delivering 5+ high-priority screens without additional ramp-up time.</div></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="edu-card fade-up">
+                <div class="edu-logo">MIT</div>
+                <div>
+                    <div class="edu-name">B.E. Computer Science & Engineering</div>
+                    <div class="edu-sub">Madras Institute of Technology, Anna University · Graduated 2023</div>
+                </div>
+                <div class="edu-cgpa">
+                    <div class="cgpa-val">9.03</div>
+                    <div class="cgpa-lbl">CGPA / 10</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================
+     CONTACT
+     ============================ -->
+<section id="contact">
+    <div class="container">
+        <div class="section-header fade-up">
+            <span class="label">Get In Touch</span>
+            <h2 class="section-title">Let's <span class="highlight">Connect</span></h2>
+        </div>
+
+        <div class="contact-wrap fade-up">
+            <p class="contact-intro">
+                I'm always open to discussing new iOS projects, interesting collaborations,
+                or just talking shop about Swift and mobile development.
+            </p>
+
+            <div class="contact-list">
+                <a href="mailto:rajeshg3601@gmail.com" class="contact-item">
+                    <div class="ci-icon">✉️</div>
+                    <div>
+                        <div class="ci-lbl">Email</div>
+                        <div class="ci-val">rajeshg3601@gmail.com</div>
+                    </div>
+                    <span class="ci-arrow">→</span>
+                </a>
+                <a href="https://www.linkedin.com/in/rajesh-gunasekar/" target="_blank" rel="noopener noreferrer" class="contact-item">
+                    <div class="ci-icon">💼</div>
+                    <div>
+                        <div class="ci-lbl">LinkedIn</div>
+                        <div class="ci-val">linkedin.com/in/rajesh-gunasekar</div>
+                    </div>
+                    <span class="ci-arrow">→</span>
+                </a>
+                <a href="tel:+916380595826" class="contact-item">
+                    <div class="ci-icon">📞</div>
+                    <div>
+                        <div class="ci-lbl">Phone</div>
+                        <div class="ci-val">+91 63805 95826</div>
+                    </div>
+                    <span class="ci-arrow">→</span>
+                </a>
+            </div>
+
+            <div class="avail-badge">
+                <span class="pulse-dot"></span>
+                Open to new opportunities
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ============================
+     FOOTER
+     ============================ -->
+<footer>
+    <div class="container footer-inner">
+        <span class="footer-copy">© 2025 Rajesh Gunasekar.</span>
+        <div class="footer-links">
+            <a href="mailto:rajeshg3601@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/rajesh-gunasekar/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="assets/pdf/Resume.pdf" download>Resume</a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
